@@ -50,18 +50,51 @@ using namespace std;
 // stl practice:->
 
 
+void swap(int &a, int &b) {
+    int t = a;
+    a = b;
+    b = t;
+}
 
+int fn(vector<int> &v, int low, int high) {
+    int p = v[high];
+    int i = low-1;
+    int j = low;
+
+    for (j = 0; j < v.size()-1; j++) {
+        while (j < high && v[j] <= p) {
+            j++;
+        }
+
+        if (j < v.size()) {
+            i++;
+            swap(v[j], v[i]);
+            j++;
+        }
+    }
+    swap(p, v[i+1]);
+    return i+1;
+
+}
+
+void qs(vector<int> v, int low, int high) {
+    if (low < high) {
+        int pi = fn(v, low, high);
+        qs(v, low, pi-1);
+        qs(v, pi+1, high);
+    }
+
+
+}
 
 
 int main() {
 
-    // vector<pair<int, char>> v = {{1, 'a'}, {2, 'b'}};
-    // for (auto x: v) cout << x.first << " " << x.second<< " ";
+    vector<int> v = {7,2,1,8,6,3,5,4};
 
-    vector<int> v = {2,1,4,3};
+    qs(v, 0, v.size()-1);
 
-    vector<int> :: iterator it = v.begin();
+    for (int x : v) cout << x << " ";
 
 
-    for (int x : v) cout << *it << " " << endl;
 }

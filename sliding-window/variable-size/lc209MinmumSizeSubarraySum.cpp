@@ -77,6 +77,6 @@ Output: 0
 
 
 int main() {
-vector<int> v = {1,2,3,4,5};
+vector<int> v = {1,2,3,4,12};
  cout << minSubArrayLen(7, v);
 }

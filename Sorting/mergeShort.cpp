@@ -7,7 +7,7 @@
 using namespace std;
 
 void merge(vector<int>& v, int low, int mid, int high) {
-    int i = 0;
+
     vector<int> temp;
 
     int left = low;
