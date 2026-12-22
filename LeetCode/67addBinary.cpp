@@ -2,7 +2,9 @@
 // Created by 91914 on 11-10-2026.
 //
 
+#include <algorithm>
 #include <iostream>
+#include <string>
 using namespace std;
 
 /*
@@ -62,9 +64,10 @@ string addBinary(string a, string b) {
 
 int main() {
 
- string a = '11';
- string b = '1';
+ string a = "11";
+ string b = "1";
 
-
+string ans = addBinary(a, b);
+ cout << ans;
 
 }
