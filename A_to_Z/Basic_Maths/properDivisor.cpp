@@ -30,23 +30,42 @@ using namespace std;
 
 bool properDivisor(int n) {
 
- int sum = 0;
+ if (n <= 1) return false;
 
- for (int i = 1; i * i <= n; i++) {
+ int sum = 1; // 1 har number (>1) ka proper divisor hota hai
 
+ for (int i = 2; i * i <= n; i++) {
   if (n % i == 0) {
    sum += i;
-
-   if (i != n / i && n / i != n) {
+   if (i != n / i) { // Duplicate check for perfect squares
     sum += n / i;
    }
   }
  }
+ return sum == n;
+}
 
- if (n == sum) return true;
- return false;
+// 2nd
+
+bool isPerfectNumber(int n){
+ if (n <= 1) return false;
+
+  int sum = 1;
+
+for (int i = 2; i <= n / i; ++i) {
+ if (n % i == 0) {
+  sum += i;
+  int pair = n / i;
+  if (pair != i) {
+   sum += pair;
+  }
+
+ }
+}
+ return  sum == n;
 }
 
 int main() {
- cout << properDivisor(28);
+ // cout << properDivisor(6);
+ cout << isPerfectNumber(6);
 }
